@@ -94,3 +94,80 @@ input:not([type=range]):not([type=file]),select,textarea{font-size:18px;min-heig
         height: 35px;
     }
 }
+
+#print-model {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    body > :not(main),
+    main > :not(#quote),
+    #quote > :not(.quotegrid),
+    #quote .quotegrid > :not(.paper),
+    .paper .actions,
+    .paper #status {
+        display: none !important;
+    }
+
+    main,
+    #quote,
+    #quote .quotegrid,
+    .paper {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: white !important;
+    }
+
+    .paper {
+        visibility: visible;
+    }
+
+    .paper pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 11pt;
+        line-height: 1.55;
+    }
+
+    #print-model {
+        display: block;
+        width: 100%;
+        height: 100mm;
+        margin-top: 8mm;
+        break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    #print-model img[hidden] {
+        display: none !important;
+    }
+
+    #print-model .print-preview {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+    }
+
+    #print-model .print-preview svg {
+        width: 100%;
+        height: 100%;
+    }
+}
