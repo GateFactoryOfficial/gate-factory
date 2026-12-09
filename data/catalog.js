@@ -6,7 +6,7 @@ window.GF_CATALOG = {
       "name": "Vertical",
       "th": "ระแนงแนวตั้ง",
       "category": "Open",
-      "rate": 2500,
+      "rate": 1700,
       "active": true,
       "image": "",
       "limits": {
@@ -30,7 +30,7 @@ window.GF_CATALOG = {
       "name": "Horizontal",
       "th": "ระแนงแนวนอน",
       "category": "Open",
-      "rate": 2600,
+      "rate": 1700,
       "active": true,
       "image": "",
       "limits": {
@@ -54,7 +54,7 @@ window.GF_CATALOG = {
       "name": "Privacy",
       "th": "แผงทึบ",
       "category": "Private",
-      "rate": 2800,
+      "rate": 1700,
       "active": true,
       "image": "",
       "limits": {
