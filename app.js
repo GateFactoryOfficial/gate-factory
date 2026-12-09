@@ -10,3 +10,35 @@ function update(){selected=Number($('model').value)||0;const m=models[selected];
 function renderSummary(){let m=models[selected],w=value('width',m.limits.minW,m.limits.maxW),h=value('height',m.limits.minH,m.limits.maxH),q=Math.floor(value('qty',1,1000));let body=mode==='bulk'?tr('จำนวนบ้าน: ','Homes: ')+Math.floor(value('homes',1,1000))+'\n'+tr('พื้นที่ต่อบ้าน: ','Area per home: ')+value('unitarea',.1,100)+' m²\n'+tr('พื้นที่รวม: ','Total area: ')+$('bulkarea').textContent:tr('แบบ: ','Model: ')+m.id+' '+tr(m.th,m.name)+'\n'+tr('สี: ','Finish: ')+tr(finishes[color][1],finishes[color][0])+'\n'+tr('ระบบ: ','Opening: ')+$('opening').selectedOptions[0].textContent+'\n'+w+' × '+h+' m · '+q+' '+tr('บาน','gates')+'\n'+tr('พื้นที่รวม: ','Total area: ')+(w*h*q).toFixed(2)+' m²\n'+tr('ราคาประเมิน: ','Estimated price: ')+$('price').textContent;$('summary').textContent=tr('ชื่อ / บริษัท: ','Name / company: ')+($('customer').value||'—')+'\n'+body+'\n'+tr('หมายเหตุ: ','Notes: ')+($('notes').value||'—')+'\n\n'+tr('ข้อมูลเบื้องต้น ไม่ใช่ใบเสนอราคาจริง ไม่รวมติดตั้ง','Preliminary request — not an official quotation. Installation excluded.');}
 function translate(){document.documentElement.lang=lang;document.querySelectorAll('[data-th]').forEach(e=>{let s=e.dataset[lang];e.replaceChildren(...s.split('<br>').flatMap((part,i)=>i?[document.createElement('br'),document.createTextNode(part)]:[document.createTextNode(part)]))});$('lang').textContent=lang==='th'?'EN':'TH';$('model').innerHTML=models.map((m,i)=>'<option value="'+i+'">'+escapeText(m.id)+' · '+escapeText(tr(m.th,m.name))+'</option>').join('');$('model').value=selected;$('colors').innerHTML='';finishes.forEach((f,i)=>{let b=document.createElement('button');b.type='button';b.className='swatch '+(i===color?'active':'');b.style.background=f[2];b.title=tr(f[1],f[0]);b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===color);b.onclick=()=>{color=i;mode='gate';translate()};$('colors').append(b)});renderCatalogue();update();}
 $('heroart').innerHTML=gate(models[0],'#303633',4.6,1.8);$('lang').onclick=()=>{lang=lang==='th'?'en':'th';translate()};$('config').addEventListener('input',()=>{mode='gate';update()});$('config').onsubmit=e=>{e.preventDefault();mode='gate';update();location.hash='quote'};['homes','unitarea','posx','posy','scale'].forEach(id=>$(id).oninput=update);['customer','notes'].forEach(id=>$(id).oninput=renderSummary);$('bulkquote').onclick=()=>{mode='bulk';update();location.hash='quote'};$('photo').onchange=()=>{let f=$('photo').files[0];if(!f||!f.type.startsWith('image/'))return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);$('house').src=photoUrl;$('house').hidden=false;$('photoControls').hidden=false;update()};$('removePhoto').onclick=()=>{URL.revokeObjectURL(photoUrl);photoUrl='';$('house').hidden=true;$('photo').value='';$('photoControls').hidden=true;update()};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('summary').textContent);$('status').textContent=tr('คัดลอกแล้ว','Copied. Ready to paste into LINE.')}catch{let r=document.createRange();r.selectNodeContents($('summary'));getSelection().removeAllRanges();getSelection().addRange(r);$('status').textContent=tr('เลือกข้อความแล้ว กรุณาคัดลอก','Text selected; copy manually.')}};$('print').onclick=()=>window.print();translate();
+
+window.addEventListener('beforeprint', () => {
+    document.getElementById('print-model')?.remove();
+
+    if (mode !== 'gate') return;
+
+    const model = $('scene').cloneNode(true);
+    model.id = 'print-model';
+
+    model.querySelector('#house').removeAttribute('id');
+
+    const preview = model.querySelector('#preview');
+    preview.removeAttribute('id');
+    preview.classList.add('print-preview');
+
+    const wall = preview.querySelector('[id="wall"]');
+
+    if (wall) {
+        wall.id = 'print-wall';
+
+        preview.querySelectorAll('[fill="url(#wall)"]')
+            .forEach(el => {
+                el.setAttribute('fill', 'url(#print-wall)');
+            });
+    }
+
+    $('summary').after(model);
+});
+
+window.addEventListener('afterprint', () => {
+    document.getElementById('print-model')?.remove();
+});
