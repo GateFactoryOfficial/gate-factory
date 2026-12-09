@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gate Factory — ประตูเหล็กจากโรงงาน</title>
+    <meta name="description" content="Explore galvanized steel gate designs and plan your project.">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="data/catalog.js"></script>
+    <script defer src="data/renderer.js"></script>
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <div class="notice" data-th="จำหน่ายประตูจากโรงงาน • กรุณายืนยันแบบและราคากับโรงงานก่อนสั่งซื้อ"
+        data-en="FACTORY DIRECT • Confirm designs and pricing with the factory before ordering"></div>
+    <header><a class="brand" href="#home"><span class="mark">▥</span> GATE<span>FACTORY</span></a>
+        <nav><a href="#collection" data-th="แบบประตู" data-en="Collection"></a><a href="#studio" data-th="ออกแบบประตู"
+                data-en="Design studio"></a><a href="#projects" data-th="สำหรับโครงการ" data-en="Contractors"></a><a
+                href="#about" data-th="เกี่ยวกับเรา" data-en="About"></a></nav><button id="lang"
+            class="outline">EN</button><a class="btn navcta" href="#quote" data-th="ขอใบเสนอราคา"
+            data-en="Get a quote"></a>
+    </header>
+    <main id="home">
+        <section class="hero">
+            <div class="herotext">
+                <p class="eyebrow">DIRECT FROM THE FACTORY</p>
+                <h1 data-th="ประตูที่ใช่<br>ราคาที่ลงตัว" data-en="Good gates.<br>Better value."></h1>
+                <p data-th="ประตูเหล็กกัลวาไนซ์ ดีไซน์เรียบง่าย สำหรับบ้านและโครงการที่ต้องการความคุ้มค่า"
+                    data-en="Simple galvanized steel gates for homes and housing projects. Designed for everyday value.">
+                </p>
+                <div class="actions"><a class="btn" href="#studio" data-th="เริ่มออกแบบประตู"
+                        data-en="Design your gate"></a><a class="btn light" href="#collection" data-th="ดูแบบประตู"
+                        data-en="Explore designs"></a></div>
+            </div>
+            <div class="herovis" id="heroart"></div><span class="imagecaption">GATE FACTORY / DESIGN COLLECTION</span>
+        </section>
+        <div class="strip"><span>▥ <b data-th="เหล็กกัลวาไนซ์" data-en="Galvanized steel"></b></span><span>◫ <b
+                    data-th="ผลิตจากโรงงาน" data-en="Factory direct"></b></span><span>▦ <b
+                    data-th="สำหรับบ้านและโครงการ" data-en="Homes & developments"></b></span><span>◇ <b
+                    data-th="สินค้าไม่รวมติดตั้ง" data-en="Supply only"></b></span></div>
+        <section id="collection" class="section">
+            <div class="heading">
+                <div>
+                    <p class="eyebrow">THE COLLECTION</p>
+                    <h2 data-th="เลือกแบบที่เหมาะกับคุณ" data-en="Find your style."></h2>
+                </div>
+                <p data-th="เลือกดีไซน์ที่เหมาะกับบ้านและโครงการ" data-en="Explore designs for homes and projects."></p>
+            </div>
+            <div class="filters" id="filters"></div>
+            <div class="products" id="products"></div>
+            <div class="premium-note">
+                <p data-th="มองหาประตูสั่งทำเฉพาะแบบ หรืองานระดับพรีเมียม?"
+                    data-en="Looking for bespoke designs or a premium finish?"></p><a class="outline" href="#tantawan"
+                    data-th="รู้จัก Tantawan Stainless →" data-en="Discover Tantawan Stainless →"></a>
+            </div>
+        </section>
+        <section id="studio" class="studio section">
+            <p class="eyebrow">GATE FACTORY DESIGN STUDIO</p>
+            <h2 data-th="ออกแบบประตูของคุณ" data-en="Make it yours."></h2>
+            <p data-th="เลือกแบบ สี และขนาด ดูตัวอย่างพร้อมประเมินราคาแบบทันที"
+                data-en="Choose a model, finish and dimensions. See your gate and estimate instantly."></p>
+            <div class="workbench">
+                <div class="visual">
+                    <div id="scene" class="scene"><img id="house" alt="Uploaded property" hidden>
+                        <div id="preview"></div>
+                    </div>
+                    <div class="scenefooter"><span data-th="ภาพจำลอง ไม่ใช่แบบก่อสร้าง"
+                            data-en="Illustrative preview, not a construction drawing"></span><label
+                            class="upload"><span data-th="อัปโหลดรูปบ้าน" data-en="Upload house photo"></span><input
+                                id="photo" type="file" accept="image/*"></label></div>
+                    <div id="photoControls" hidden><label>X <input id="posx" type="range" min="0" max="100"
+                                value="50"></label><label>Y <input id="posy" type="range" min="0" max="100"
+                                value="70"></label><label data-th="ขนาดภาพประตู" data-en="Overlay scale"></label><input
+                            id="scale" type="range" min="15" max="100" value="65"><button id="removePhoto"
+                            class="outline" data-th="ลบรูป" data-en="Remove photo"></button></div>
+                </div>
+                <form id="config" class="config"><label data-th="แบบประตู" data-en="Gate model"></label><select
+                        id="model"></select><label data-th="สี" data-en="Finish"></label>
+                    <div id="colors" class="colors"></div><label data-th="ระบบเปิด"
+                        data-en="Opening type"></label><select id="opening">
+                        <option value="Sliding" data-th="บานเลื่อน" data-en="Sliding"></option>
+                        <option value="Swing" data-th="บานเปิด" data-en="Swing"></option>
+                    </select>
+                    <div class="two"><label><span data-th="กว้าง (เมตร)" data-en="Width (m)"></span><input id="width"
+                                type="number" min=".5" max="12" step=".1" value="4" required></label><label><span
+                                data-th="สูง (เมตร)" data-en="Height (m)"></span><input id="height" type="number"
+                                min=".5" max="4" step=".1" value="1.8" required></label></div><label><span
+                            data-th="จำนวน" data-en="Quantity"></span><input id="qty" type="number" min="1" max="1000"
+                            step="1" value="1" required></label>
+                    <div class="estimate"><small data-th="ราคาประเมินเบื้องต้น"
+                            data-en="Preliminary estimate"></small><strong id="price">฿18,000</strong><span
+                            id="area"></span><small
+                            data-th="อัตราราคายังไม่ได้รับการยืนยัน ไม่รวมติดตั้ง ค่าขนส่ง และค่าใช้จ่ายอื่น"
+                            data-en="Rates not yet confirmed. Excludes installation, transport and other charges."></small>
+                    </div><button class="btn" type="submit" data-th="จัดทำรายการขอราคา"
+                        data-en="Prepare quotation request"></button>
+                </form>
+            </div>
+        </section>
+        <section id="projects" class="section project">
+            <div>
+                <p class="eyebrow">FOR DEVELOPERS & CONTRACTORS</p>
+                <h2 data-th="สร้างโครงการ<br>อย่างคุ้มค่า" data-en="Built for projects.<br>Made for scale."></h2>
+                <p data-th="วางแผนจำนวนประตูและพื้นที่ผลิตสำหรับโครงการบ้านจัดสรร ผู้รับเหมา และผู้ติดตั้ง"
+                    data-en="Plan your gate requirements for housing developments, contractors and installers."></p>
+            </div>
+            <div class="bulk">
+                <h3 data-th="คำนวณพื้นที่โครงการ" data-en="Project estimator"></h3><label><span data-th="จำนวนบ้าน"
+                        data-en="Number of homes"></span><input id="homes" type="number" min="1" max="1000"
+                        value="30"></label><label><span data-th="พื้นที่ประตูต่อบ้าน (ตร.ม.)"
+                        data-en="Gate area per home (m²)"></span><input id="unitarea" type="number" min=".1" max="100"
+                        step=".1" value="7.2"></label><strong id="bulkarea">216 m²</strong><button class="btn"
+                    id="bulkquote" data-th="จัดทำรายการโครงการ" data-en="Prepare project enquiry"></button>
+            </div>
+        </section>
+        <section id="about" class="section">
+            <p class="eyebrow">OUR APPROACH</p>
+            <h2 data-th="เรียบง่าย ตั้งแต่โรงงาน" data-en="Simplicity, from the factory."></h2>
+            <p class="intro"
+                data-th="Gate Factory เป็นธุรกิจในเครือครอบครัว Tantawan Stainless ที่เน้นประตูเหล็กกัลวาไนซ์ดีไซน์เรียบง่าย ราคาคุ้มค่า โดยจำหน่ายสินค้าไม่รวมติดตั้ง"
+                data-en="Gate Factory is a branch of the Tantawan Stainless family business, focused on straightforward, affordable galvanized steel gates supplied without installation.">
+            </p>
+            <div class="three">
+                <article>
+                    <h3 data-th="01 เลือกแบบ" data-en="01 Choose"></h3>
+                    <p data-th="เลือกดีไซน์และสีที่เหมาะกับพื้นที่"
+                        data-en="Explore styles and finishes for your space."></p>
+                </article>
+                <article>
+                    <h3 data-th="02 วัดขนาด" data-en="02 Measure"></h3>
+                    <p data-th="วัดช่องเปิดให้ผู้ติดตั้งตรวจสอบก่อนสั่งผลิต"
+                        data-en="Measure the opening and have your installer confirm dimensions before ordering."></p>
+                </article>
+                <article>
+                    <h3 data-th="03 ขอราคา" data-en="03 Enquire"></h3>
+                    <p data-th="ระบุจำนวนและรายละเอียดเพื่อประเมินราคาจริง"
+                        data-en="Share dimensions and quantities for a confirmed quote."></p>
+                </article>
+            </div>
+            <details>
+                <summary data-th="วิธีวัดขนาดประตูเบื้องต้น" data-en="How to measure your gate opening"></summary>
+                <p data-th="วัดความกว้างระหว่างเสาที่หลายระดับ และความสูงจากพื้นสำเร็จ ตรวจสอบระยะเลื่อนหรือวงสวิง และให้ช่างยืนยันขนาดจริง"
+                    data-en="Measure between posts at several heights and from finished ground level. Check sliding or swing clearance. Have an installer confirm actual fabrication dimensions.">
+                </p>
+            </details>
+        </section>
+        <section id="tantawan" class="section premium">
+            <div class="premium-copy">
+                <p class="eyebrow">TANTAWAN STAINLESS</p>
+                <h2 data-th="มากกว่าแบบมาตรฐาน" data-en="Beyond the standard."></h2>
+                <p data-th="สำหรับลูกค้าที่ต้องการประตูสั่งทำเฉพาะแบบ วัสดุและรายละเอียดที่เลือกได้ตามความต้องการ หรืองานระดับพรีเมียมพร้อมบริการติดตั้ง ขอแนะนำ Tantawan Stainless ธุรกิจในเครือครอบครัวของเรา"
+                    data-en="For bespoke gates, tailored materials and details, or premium craftsmanship with installation, discover Tantawan Stainless, our family business.">
+                </p>
+                <p class="premium-status" data-th="ช่องทางติดต่อ Tantawan Stainless จะเพิ่มเติมในภายหลัง"
+                    data-en="Tantawan Stainless contact details will be added soon."></p>
+            </div>
+            <div class="premium-brand"><span>TANTAWAN</span><small>STAINLESS</small><span
+                    class="premium-rule"></span><span class="premium-caption">BESPOKE · PREMIUM · INSTALLATION</span>
+            </div>
+        </section>
+        <section id="quote" class="section quote">
+            <p class="eyebrow">LET'S TALK GATES</p>
+            <h2 data-th="ขอใบเสนอราคา" data-en="Let's plan your gate."></h2>
+            <div class="quotegrid">
+                <div>
+                    <p data-th="จัดทำรายการรายละเอียดเพื่อส่งให้ทีมขายทาง LINE หรือช่องทางติดต่อที่ยืนยันแล้ว"
+                        data-en="Prepare a clear enquiry to share with the sales team via LINE or a confirmed contact channel.">
+                    </p><label><span data-th="ชื่อ / บริษัท (ไม่บังคับ)"
+                            data-en="Name / company (optional)"></span><input id="customer"
+                            autocomplete="organization"></label><label><span data-th="รายละเอียดเพิ่มเติม"
+                            data-en="Additional requirements"></span><textarea id="notes" rows="3"></textarea></label>
+                    <p class="muted" data-th="คัดลอกรายละเอียดเพื่อส่งให้ทีมขายทาง LINE ข้อมูลจะไม่ถูกส่งอัตโนมัติ"
+                        data-en="Copy your enquiry to share with the sales team via LINE. No information is sent automatically.">
+                    </p>
+                </div>
+                <div class="paper">
+                    <h3>GATE FACTORY</h3>
+                    <p data-th="รายการขอใบเสนอราคา" data-en="Quotation request"></p>
+                    <pre id="summary"></pre>
+                    <div class="actions"><button id="copy" class="btn" data-th="คัดลอกข้อความสำหรับ LINE"
+                            data-en="Copy for LINE"></button><button id="print" class="outline"
+                            data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF"></button></div>
+                    <p id="status" role="status"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer><a class="brand" href="#home">▥ GATE<span>FACTORY</span></a>
+        <p>© 2026 Gate Factory</p><a href="#home" data-th="กลับด้านบน" data-en="Back to top"></a>
+    </footer>
+</body>
+
+</html>
