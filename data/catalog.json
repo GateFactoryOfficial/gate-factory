@@ -72,30 +72,6 @@
         "crossbars": 1,
         "panel": 0
       }
-    },
-    {
-      "id": "GF-004",
-      "name": "Bold Strips",
-      "th": "แนวนอน (หนา)",
-      "category": "Private",
-      "rate": 2000,
-      "active": true,
-      "image": "",
-      "limits": {
-        "minW": 0.5,
-        "maxW": 12,
-        "minH": 0.5,
-        "maxH": 4
-      },
-      "geometry": {
-        "type": "parametric",
-        "orientation": "horizontal",
-        "slat": 100,
-        "spacing": 30,
-        "frame": 60,
-        "crossbars": 2,
-        "panel": 0
-      }
     }
   ],
   "colors": [
