@@ -7,6 +7,14 @@
       "th": "ระแนงแนวตั้ง",
       "category": "Open",
       "rate": 2500,
+      "active": true,
+      "image": "",
+      "limits": {
+        "minW": 0.5,
+        "maxW": 12,
+        "minH": 0.5,
+        "maxH": 4
+      },
       "geometry": {
         "type": "legacyVertical",
         "orientation": "vertical",
@@ -15,15 +23,7 @@
         "frame": 60,
         "crossbars": 1,
         "panel": 0
-      },
-      "active": true,
-      "limits": {
-        "minW": 0.5,
-        "maxW": 12,
-        "minH": 0.5,
-        "maxH": 4
-      },
-      "image": ""
+      }
     },
     {
       "id": "GF-002",
@@ -31,17 +31,23 @@
       "th": "ระแนงแนวนอน",
       "category": "Open",
       "rate": 2600,
-      "geometry": {
-        "type": "legacyHorizontal"
-      },
       "active": true,
+      "image": "",
       "limits": {
         "minW": 0.5,
         "maxW": 12,
         "minH": 0.5,
         "maxH": 4
       },
-      "image": ""
+      "geometry": {
+        "type": "legacyHorizontal",
+        "orientation": "vertical",
+        "slat": 50,
+        "spacing": 40,
+        "frame": 60,
+        "crossbars": 1,
+        "panel": 0
+      }
     },
     {
       "id": "GF-003",
@@ -49,43 +55,14 @@
       "th": "แผงทึบ",
       "category": "Private",
       "rate": 2800,
-      "geometry": {
-        "type": "solid"
-      },
       "active": true,
+      "image": "",
       "limits": {
         "minW": 0.5,
         "maxW": 12,
         "minH": 0.5,
         "maxH": 4
       },
-      "image": ""
-    },
-    {
-      "id": "GF-004",
-      "name": "Grid",
-      "th": "ตาราง",
-      "category": "Open",
-      "rate": 2700,
-      "geometry": {
-        "type": "legacyGrid"
-      },
-      "active": true,
-      "limits": {
-        "minW": 0.5,
-        "maxW": 12,
-        "minH": 0.5,
-        "maxH": 4
-      },
-      "image": ""
-    },
-    {
-      "id": "GF-005",
-      "name": "New gate",
-      "th": "ทึบ",
-      "category": "Private",
-      "rate": 2500,
-      "active": true,
       "geometry": {
         "type": "solid",
         "orientation": "vertical",
@@ -94,14 +71,7 @@
         "frame": 60,
         "crossbars": 1,
         "panel": 0
-      },
-      "limits": {
-        "minW": 0.5,
-        "maxW": 12,
-        "minH": 0.5,
-        "maxH": 4
-      },
-      "image": ""
+      }
     }
   ],
   "colors": [
