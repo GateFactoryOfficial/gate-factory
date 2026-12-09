@@ -82,16 +82,29 @@ input:not([type=range]):not([type=file]),select,textarea{font-size:18px;min-heig
 @media(max-width:900px){.premium{grid-template-columns:1fr;gap:20px}.premium-note{align-items:flex-start}.premium-brand{min-height:160px}}
 .catalog-photo{width:100%;aspect-ratio:600/340;object-fit:cover;display:block;background:#e6e8de}
 
-.brand-logo {
-    height: 48px;
+header .brand-logo {
+    height: 80px;
     width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    display: block;
+}
+
+footer .brand-logo {
+    height: 60px;
+    width: auto;
+    max-width: 150px;
     object-fit: contain;
     display: block;
 }
 
 @media (max-width: 768px) {
-    .brand-logo {
-        height: 35px;
+    header .brand-logo {
+        height: 55px;
+    }
+
+    footer .brand-logo {
+        height: 45px;
     }
 }
 
