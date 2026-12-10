@@ -77,7 +77,7 @@ window.GF_CATALOG = {
   "colors": [
     {
       "id": 0,
-      "name": "Charcoal",
+      "name": "Black",
       "th": "ดำ",
       "hex": "#292d2d"
     },
@@ -92,6 +92,12 @@ window.GF_CATALOG = {
       "name": "White",
       "th": "ขาว",
       "hex": "#e9e7de"
+    },
+    {
+      "id": 1796902101731,
+      "name": "Light green",
+      "th": "เขียวอ่อน",
+      "hex": "#cde8b5"
     }
   ]
 };
