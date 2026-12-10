@@ -16,13 +16,29 @@ window.GF_CATALOG = {
         "maxH": 4
       },
       "geometry": {
-        "type": "legacyVertical",
-        "orientation": "vertical",
-        "slat": 50,
-        "spacing": 40,
+        "type": "recursive",
         "frame": 60,
-        "crossbars": 1,
-        "panel": 0
+        "layout": {
+          "type": "split",
+          "direction": "horizontal",
+          "ratio": 0.75,
+          "divider": 40,
+          "children": [
+            {
+              "type": "zone",
+              "pattern": "vertical",
+              "params": {
+                "slat": 50,
+                "spacing": 40
+              }
+            },
+            {
+              "type": "zone",
+              "pattern": "solid",
+              "params": {}
+            }
+          ]
+        }
       }
     },
     {
