@@ -25,16 +25,50 @@ window.addEventListener('beforeprint', () => {
     preview.removeAttribute('id');
     preview.classList.add('print-preview');
 
-    const wall = preview.querySelector('[id="wall"]');
+    // V3 — Prevent duplicate SVG IDs in print preview
 
-    if (wall) {
-        wall.id = 'print-wall';
+const idMap = new Map();
 
-        preview.querySelectorAll('[fill="url(#wall)"]')
-            .forEach(el => {
-                el.setAttribute('fill', 'url(#print-wall)');
-            });
+preview.querySelectorAll('[id]').forEach(el => {
+
+    const oldId = el.id;
+    const newId = 'print-' + oldId;
+
+    idMap.set(oldId, newId);
+
+    el.id = newId;
+});
+
+preview.querySelectorAll('*').forEach(el => {
+
+    for (const attr of Array.from(el.attributes)) {
+
+        let value = attr.value;
+
+        value = value.replace(
+            /url\(#([^)]+)\)/g,
+            (match, id) => idMap.has(id)
+                ? 'url(#' + idMap.get(id) + ')'
+                : match
+        );
+
+        if (
+            ['href', 'xlink:href'].includes(attr.name) &&
+            value.startsWith('#')
+        ) {
+
+            const id = value.slice(1);
+
+            if (idMap.has(id)) {
+                value = '#' + idMap.get(id);
+            }
+        }
+
+        if (value !== attr.value) {
+            attr.value = value;
+        }
     }
+});
 
     $('summary').after(model);
 });
