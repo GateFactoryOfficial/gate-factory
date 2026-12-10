@@ -72,6 +72,46 @@
         "crossbars": 1,
         "panel": 0
       }
+    },
+    {
+      "id": "GF-004",
+      "name": "New gate",
+      "th": "ประตูรุ่นใหม่",
+      "category": "Open",
+      "rate": 2500,
+      "active": true,
+      "image": "",
+      "limits": {
+        "minW": 0.5,
+        "maxW": 12,
+        "minH": 0.5,
+        "maxH": 4
+      },
+      "geometry": {
+        "type": "recursive",
+        "frame": 60,
+        "layout": {
+          "type": "split",
+          "direction": "horizontal",
+          "ratio": 0.75,
+          "divider": 40,
+          "children": [
+            {
+              "type": "zone",
+              "pattern": "vertical",
+              "params": {
+                "slat": 50,
+                "spacing": 40
+              }
+            },
+            {
+              "type": "zone",
+              "pattern": "solid",
+              "params": {}
+            }
+          ]
+        }
+      }
     }
   ],
   "colors": [
