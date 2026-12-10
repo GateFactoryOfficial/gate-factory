@@ -78,7 +78,7 @@ window.GF_CATALOG = {
       "name": "Closed-Bottom",
       "th": "ประตูปิดล่าง",
       "category": "Open",
-      "rate": 1996,
+      "rate": 2000,
       "active": true,
       "image": "",
       "limits": {
