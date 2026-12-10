@@ -75,10 +75,10 @@ window.GF_CATALOG = {
     },
     {
       "id": "GF-004",
-      "name": "New gate",
-      "th": "ประตูรุ่นใหม่",
+      "name": "Closed-Bottom",
+      "th": "ประตูปิดล่าง",
       "category": "Open",
-      "rate": 2500,
+      "rate": 1996,
       "active": true,
       "image": "",
       "limits": {
