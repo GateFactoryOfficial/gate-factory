@@ -227,6 +227,60 @@
         #about .eyebrow {
             color: #687c11;
         }
+        
+        /* FACTORY LOCATION */
+
+        #contact {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            column-gap: 40px;
+            align-items: start;
+        }
+
+        #contact > .eyebrow,
+        #contact > h2,
+        #contact > .contact-intro,
+        #contact > .contact-grid {
+            grid-column: 1;
+        }
+
+        .factory-location {
+            grid-column: 2;
+            grid-row: 1 / span 4;
+            min-width: 0;
+        }
+
+        .factory-location h3 {
+            color: #ffffff;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .factory-location p {
+            color: #dce0d8;
+            margin-bottom: 16px;
+        }
+
+        .factory-location iframe {
+            display: block;
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 900px) {
+            #contact {
+                grid-template-columns: 1fr;
+            }
+
+            .factory-location {
+                grid-column: 1;
+                grid-row: auto;
+                margin-top: 32px;
+            }
+        }
     </style>
 </head>
 
@@ -963,7 +1017,8 @@
 
             </div>
         </section>
-        <!-- CONTACT SECTION -->
+
+ <!-- CONTACT SECTION -->
 
 <section id="contact" class="section contact-section">
 
@@ -1006,7 +1061,31 @@
         </a>
 
     </div>
+        <!-- FACTORY LOCATION -->
 
+    <div class="factory-location">
+
+        <p class="eyebrow">FACTORY LOCATION</p>
+
+        <h3 data-th="ที่ตั้งโรงงาน"
+            data-en="Our Factory">
+        </h3>
+
+        <p data-th="กรุณาติดต่อทีมงานก่อนเดินทางเข้าโรงงาน"
+            data-en="Please contact our team before visiting.">
+        </p>
+
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3874.983287245134!2d100.61828571097179!3d13.779880986558895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x311d62008dab575d%3A0x66f9ba4fd772d4d!2sTantawan%20Stainless!5e0!3m2!1sen!2sth!4v1796906172122!5m2!1sen!2sth"
+            width="100%"
+            height="300"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            title="Gate Factory Location">
+        </iframe>
+
+    </div>
 </section>
     </main>
 
